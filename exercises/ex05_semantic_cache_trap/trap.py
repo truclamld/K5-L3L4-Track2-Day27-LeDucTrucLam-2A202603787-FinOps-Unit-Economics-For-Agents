@@ -53,7 +53,14 @@ def load_pairs(path=None) -> list[dict]:
 def score_pairs(pairs, embed_fn=embed):
     """Với mỗi cặp, trả về dict gồm mọi key cũ + "similarity" = cosine(embed(cached), embed(incoming))."""
     # TODO 1
-    raise NotImplementedError("TODO 1: score_pairs")
+    new_pairs = []
+    for pair in pairs:
+        new_pair = pair.copy()
+        new_pair["similarity"] = cosine(embed_fn(pair["cached"]), embed_fn(pair["incoming"]))
+        new_pairs.append(new_pair)
+
+    return new_pairs
+
 
 
 def evaluate_threshold(scored, threshold, guard=None):
@@ -65,13 +72,42 @@ def evaluate_threshold(scored, threshold, guard=None):
         hit_rate = hits / số cặp, false_hit_rate = false_hits / hits (0.0 nếu không có hit)
     """
     # TODO 2
-    raise NotImplementedError("TODO 2: evaluate_threshold")
+    hits = 0
+    true_hits = 0
+    false_hits = 0
+    for pair in scored:
+        hit = False
+        if pair["similarity"] >= threshold and (guard is None or guard(pair["cached"], pair["incoming"])):
+            hit = True
+            hits += 1
+        if hit and pair["same_answer"]:
+            true_hits += 1
+        elif hit and not pair["same_answer"]:
+            false_hits += 1
+
+    hit_rate = hits / len(scored) if len(scored) > 0 else 0.0
+    false_hit_rate = false_hits / hits if hits else 0.0
+
+    return {
+        "threshold": threshold,
+        "hits": hits,
+        "true_hits": true_hits,
+        "false_hits": false_hits,
+        "hit_rate": hit_rate,
+        "false_hit_rate": false_hit_rate,
+    }
+
 
 
 def sweep(scored, thresholds, guard=None):
     """evaluate_threshold cho từng ngưỡng, giữ nguyên thứ tự."""
     # TODO 3
-    raise NotImplementedError("TODO 3: sweep")
+    sweep_result = []
+
+    for threshold in thresholds:
+        sweep_result.append(evaluate_threshold(scored, threshold, guard))
+
+    return sweep_result
 
 
 def extract_entities(text: str) -> frozenset[str]:
@@ -82,13 +118,16 @@ def extract_entities(text: str) -> frozenset[str]:
     Gợi ý regex: r"#?\\w*\\d[\\w-]*"
     """
     # TODO 4
-    raise NotImplementedError("TODO 4: extract_entities")
+    matches = re.findall(r"#?\w*\d[\w-]*", text)
+    return frozenset(match.lstrip("#").upper() for match in matches)
+
 
 
 def entity_guard(cached: str, incoming: str) -> bool:
     """Chỉ cho phép dùng cache khi hai câu có CÙNG tập entity."""
     # TODO 5
-    raise NotImplementedError("TODO 5: entity_guard")
+    if extract_entities(cached) == extract_entities(incoming): return True
+    return False
 
 
 if __name__ == "__main__":

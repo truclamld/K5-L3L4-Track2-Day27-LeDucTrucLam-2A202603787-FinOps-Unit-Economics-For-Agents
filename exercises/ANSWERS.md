@@ -54,10 +54,10 @@ Vậy ở mức 0.08509$, Haiku và Sonnet có cost per resolved ticket bằng n
 
 ## Bài 5 · Semantic-cache trap
 
-1. 
-2. 
-3. 
-4. (tuỳ chọn)
+1. Ở ngưỡng 0,85, false-hit rate là 87,5% vì có 7 hit sai trên tổng số 8 hit. Khi false hit xảy ra, agent có thể vô tình đưa thông tin sai đến khách hàng, ví dụ như khi khách hỏi đơn #48291 thì cache lại trả đơn #48213.
+2. Tăng ngưỡng lên 0,95 làm mất cả hit đúng. Trên tập này, cả 16 cặp đều dưới ngưỡng, nên hệ thống không tái sử dụng được câu trả lời nào. False-hit rate hiện 0% vì không có hit để tính.
+3. Entity guard chỉ nhận ra khác biệt trong các từ chứa chữ số. Ví dụ, “Đơn #48213 giao thứ Hai được không?” và “Đơn #48213 giao thứ Ba được không?” đều có tập entity {"48213"}, dù ngày giao khác nhau và câu trả lời có thể khác.
+4. Không thực hiện
 
 ## Bài 6 · Log sampling
 
