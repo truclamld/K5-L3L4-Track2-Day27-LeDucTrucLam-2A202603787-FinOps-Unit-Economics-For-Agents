@@ -68,7 +68,7 @@ Vậy ở mức 0.08509$, Haiku và Sonnet có cost per resolved ticket bằng n
 
 ## Bài 7 · Cut-validation gate
 
-1. 
-2. 
-3. 
-4. 
+1. 100% Haiku 5.5 rẻ nhất, ở 0,00049 USD mỗi ticket đã giải quyết, giảm khoảng 94% so với baseline. Tuy nhiên, eval 0,818 thấp hơn ngưỡng tối thiểu 0,90 và giảm 0,102 so với baseline 0,920, vượt mức giảm cho phép 0,02. Vì vậy, ứng viên vi phạm cả hai tiêu chí chất lượng.
+2. Mình sẽ tiếp tục scale-to-zero ban đêm và tạm chuyển các request đến trong lúc hệ thống tự host đang khởi động sang endpoint Sonnet đang sẵn sàng. Khi hệ thống tự host sẵn sàng, router chuyển lưu lượng về đó. Cách này giới hạn chi phí fallback vào khoảng khởi động. Mình sẽ chạy lại thử nghiệm để xác nhận p95 TTFT giảm từ 8.900 ms xuống tối đa 800 ms, p95 latency đạt tối đa 4.000 ms và chi phí mỗi ticket vẫn thấp hơn baseline.
+3. Mục tiêu của lần thay đổi là giảm chi phí trên mỗi ticket đã giải quyết. Đặt order ID ở đầu prompt khiến các request có mã đơn khác nhau khó dùng chung prefix cache, làm tăng số lần ghi cache. Trong kết quả chạy, eval và độ trễ giữ nguyên, còn chi phí tăng từ 0,00819 lên 0,00910 USD/ticket, khoảng 11%. Vì vậy gate trả no_savings. Chi phí bằng baseline cũng vi phạm điều kiện phải tiết kiệm.
+4. Mình sẽ chạy gate trong CI trước khi triển khai thay đổi cấu hình router. Exit code 1 sẽ chặn triển khai và báo các tiêu chí bị vi phạm. Nếu cần ngoại lệ, mình sẽ yêu cầu người phụ trách dịch vụ và người chịu trách nhiệm về SLO cùng phê duyệt, đồng thời ghi lý do, thời hạn ngoại lệ và điều kiện rollback.
