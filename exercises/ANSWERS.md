@@ -61,10 +61,10 @@ Vậy ở mức 0.08509$, Haiku và Sonnet có cost per resolved ticket bằng n
 
 ## Bài 6 · Log sampling
 
-1. 
-2. 
-3. 
-4. 
+1. Trên 50.000 log, 8538 log được giữ lại, tương đương giảm 5,86× hay loại bỏ 82,9% số log. Mức 10× và 100× tương ứng với tỷ lệ giữ 10% INFO và 1% DEBUG ở các trace bình thường. Khi tính trên toàn bộ dữ liệu, policy còn giữ toàn bộ log của các trace có ERROR hoặc WARN, chạy quá 10 giây hoặc tốn trên 1 USD. Vì vậy mức giảm chung thấp hơn 10×.
+2. Các log của cùng một trace dùng chung bucket nên quyết định lấy mẫu nhất quán theo từng mức log. Ví dụ, bucket 0,05 giữ tất cả INFO của trace và bỏ DEBUG, còn bucket 0,005 giữ cả hai. Nếu lấy mẫu riêng từng log, những bước liên quan có thể bị giữ hoặc bỏ rời rạc, khiến việc dựng lại luồng xử lý của request khó hơn.
+3. Head sampling quyết định ngay khi request bắt đầu. Khi đó chưa biết request có chạy quá 10 giây hoặc tốn trên 1 USD hay không. Một trace bị loại ở đầu có thể về sau vượt một trong hai ngưỡng, nhưng các log đã bỏ sẽ không còn để phân tích. Tail sampling đợi trace kết thúc để quyết định dựa trên thời gian và chi phí thực tế.
+4. Mình sẽ tăng tỷ lệ giữ INFO tạm thời cho nhóm request cần debug, chẳng hạn một tính năng trong 30 phút. Mẫu vẫn được chọn theo trace_id để các bước INFO của request được giữ cùng nhau. Mình sẽ đặt hạn mức cho phần log lấy thêm và quay về tỷ lệ mặc định khi hết thời gian hoặc chạm hạn mức. Các trace bắt buộc giữ vẫn được lưu đầy đủ.
 
 ## Bài 7 · Cut-validation gate
 
