@@ -47,10 +47,10 @@ Vậy ở mức 0.08509$, Haiku và Sonnet có cost per resolved ticket bằng n
 
 ## Bài 4 · Prompt caching
 
-1. 
-2. 
-3. 
-4. (tuỳ chọn)
+1. Với Sonnet, hit rate hòa vốn là 20,8% với TTL 5 phút và 51,3% với TTL 1 giờ, tính theo công thức (hệ số ghi − 1) / (hệ số ghi − hệ số đọc). Đây là ngưỡng so với tắt cache. Để chọn TTL 1 giờ, cần so chi phí với TTL 5 phút dựa trên hit rate đo được ở mỗi cấu hình. Ví dụ, nếu TTL 5 phút đạt hit rate 80%, TTL 1 giờ phải đạt trên 87,7% mới rẻ hơn. TTL dài đáng cân nhắc khi cùng một prefix thường được dùng lại sau khoảng 5–60 phút.
+2. Cache cần prefix giống hệt từ đầu prompt đến điểm đánh dấu cache. Khi mã đơn đứng đầu, hai request có mã đơn khác nhau sẽ có khóa cache khác nhau ngay cả khi phần hướng dẫn, chính sách và công cụ giống nhau. Mỗi mã xuất hiện lần đầu gây miss và phải ghi prefix mới, với hệ số 1,25× giá input ở TTL 5 phút. Trong mẫu, chỉ hai lượt dùng lại mã đơn tạo hit, nên kết quả là 2 hit / 8 miss, so với 9 hit / 1 miss khi đặt phần ổn định trước. Nếu mọi mã đơn đều khác nhau, layout mã đơn đứng đầu sẽ có 0 hit trong mô phỏng này.
+3. 500 output token tốn 500 × 10 / 1.000.000 = 0,005 USD. Chia cho tổng chi phí sau cache là 0,01004 USD/request, output chiếm 49,8%, tức khoảng một nửa. Đòn bẩy tiếp theo là giảm số token sinh ra, chẳng hạn yêu cầu câu trả lời ngắn hơn và bỏ phần lặp. Nếu giảm từ 500 xuống 400 output token, chi phí giảm thêm 0,001 USD/request, tương đương 3.000 USD/tháng ở 100.000 request/ngày, với các phần chi phí khác giữ nguyên.
+4. Không thực hiện
 
 ## Bài 5 · Semantic-cache trap
 
