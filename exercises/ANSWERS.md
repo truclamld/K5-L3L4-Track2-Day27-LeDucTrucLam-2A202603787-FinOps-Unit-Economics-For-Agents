@@ -34,9 +34,9 @@ Vậy ở mức 0.08509$, Haiku và Sonnet có cost per resolved ticket bằng n
 
 ## Bài 2 · Visibility & attribution
 
-1. 
-2. 
-3. 
+1. Trong dữ liệu prod mẫu, acme đứng đầu các tenant đã xác định với \$0.1320 (40.8%), tiếp theo là lawfirm với \$0.1160. Khoản \$0.0270 (8.3%) chưa gán tenant lớn hơn chênh lệch \$0.0160 giữa hai tenant, nên thứ hạng có thể đổi sau khi phân bổ khoản đó.
+2. Trước mỗi lần gọi model, gateway tự điền và kiểm tra đủ ba trường. Lấy user_id từ danh tính đã xác thực, dùng định danh tài khoản dịch vụ hoặc phiên khách cho các luồng hợp lệ tương ứng, lấy feature từ route hoặc loại job, và ghi model theo lựa chọn thực tế của router. Nhờ vậy, request hợp lệ vẫn chạy khi client bỏ sót tag mà gateway có thể tự xác định.
+3. Chọn showback trước để các tenant xem và đối soát chi phí, vì 8.3% chi phí prod vẫn chưa được gán tenant. Một rủi ro là các nhóm có thể chậm tối ưu chi phí vì số tiền trong báo cáo chưa được tính vào ngân sách của họ.
 
 ## Bài 3 · Routing & cascade theo Pareto
 
