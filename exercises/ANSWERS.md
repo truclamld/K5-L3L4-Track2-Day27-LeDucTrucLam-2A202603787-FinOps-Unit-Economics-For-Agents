@@ -26,7 +26,7 @@ Gọi _h_ là phí chuyển ticket cho người giải quyết. Ta có công th�
 
 <=> 22004h = 187.2
 
-<=> h = ~0.08509 ($)
+<=> h ≈ 0.08509 ($)
 
 Vậy ở mức 0.08509$, Haiku và Sonnet có cost per resolved ticket bằng nhau.
 
@@ -40,10 +40,10 @@ Vậy ở mức 0.08509$, Haiku và Sonnet có cost per resolved ticket bằng n
 
 ## Bài 3 · Routing & cascade theo Pareto
 
-1. 
-2. 
-3. 
-4. 
+1. Gate 90% chọn ngưỡng 0.6. Trong các ngưỡng đã quét, đây là cấu hình rẻ nhất qua gate. Nó giải quyết 90,5% ticket với chi phí 0,001994 USD/ticket đã giải quyết, so với 0,008186 USD khi gọi thẳng Sonnet. Mức tiết kiệm là (1 − 0,001994 / 0,008186) × 100% ≈ 75,6%.
+2. Với phí chuyển người 1,50 USD/ticket, ngưỡng tối ưu trong cascade tăng từ 0.6 lên 1.0. Số ticket cần chuyển người giảm từ 95 xuống 17, tiết kiệm 117 USD phí xử lý. Khoản này lớn hơn khoảng 6,64 USD phí gọi model tăng thêm. Ở kịch bản này, cascade 1.0 tốn 0,03454 USD/ticket đã giải quyết, còn gọi thẳng Sonnet tốn 0,03413 USD.
+3. Với phí chuyển người mặc định bằng 0, cascade đắt hơn Sonnet ở ngưỡng 1.0. Cả hai cùng giải quyết 98,3% ticket, nhưng cascade tốn 0,00860 USD/ticket đã giải quyết so với 0,00819 USD của Sonnet. Ở ngưỡng này, mọi ticket đều gọi Haiku trước rồi gọi Sonnet, nên toàn bộ phí Haiku trở thành chi phí cộng thêm.
+4. Trước khi đưa vào production, cần kiểm chứng trên ticket thật có nhãn đúng/sai. Dùng tập kiểm thử riêng có đủ các nhóm ticket thường gặp để xem confidence của Haiku có dự báo đúng khả năng trả lời chính xác hay không, và tỷ lệ giải quyết có đạt 90% ở từng nhóm quan trọng hay không. Đồng thời đo chi phí thực tế trên mỗi ticket đã giải quyết, tỷ lệ chuyển người và độ trễ p95 của luồng gọi hai model.
 
 ## Bài 4 · Prompt caching
 
